@@ -2,13 +2,18 @@ package domain
 
 type User struct {
 	ID    string
-	Nome  string
+	Name  string
 	Email string
 }
 
-func ValidateUser(user User) bool {
-	if user.Nome == "" || user.Email == "" {
-		return false
+func (u User) Validate() error {
+	if u.Name == "" {
+		return ErrEmptyName
 	}
-	return false
+
+	if u.Email == "" {
+		return ErrEmptyEmail
+	}
+
+	return nil
 }
