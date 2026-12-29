@@ -21,11 +21,11 @@ func (n Note) Validate() bool {
 	return true
 }
 
-func (n *Note) Archive() bool {
-	if n.Archived == true {
-		return false
+func (n *Note) Archive() error {
+	if n.Archived {
+		return ErrNoteAlreadyArchived
 	}
 	n.Archived = true
 	n.UpdatedAt = time.Now()
-	return true
+	return nil
 }
