@@ -14,8 +14,8 @@ type Note struct {
 	UpdatedAt time.Time
 }
 
-func ValidateNote(note Note) bool {
-	if note.Title == "" || note.Content == "" || note.UserID == "" {
+func (n Note) Validate() bool {
+	if n.Title == "" || n.Content == "" || n.UserID == "" {
 		return false
 	}
 	return true
