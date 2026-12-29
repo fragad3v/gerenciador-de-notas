@@ -6,9 +6,14 @@ type User struct {
 	Email string
 }
 
-func (u User) Validate() bool {
-	if u.Name == "" || u.Email == "" {
-		return false
+func (u User) Validate() error {
+	if u.Name == "" {
+		return ErrEmptyName
 	}
-	return true
+
+	if u.Email == "" {
+		return ErrEmptyEmail
+	}
+
+	return nil
 }

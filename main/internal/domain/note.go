@@ -14,11 +14,20 @@ type Note struct {
 	UpdatedAt time.Time
 }
 
-func (n Note) Validate() bool {
-	if n.Title == "" || n.Content == "" || n.UserID == "" {
-		return false
+func (n Note) Validate() error {
+	if n.Title == "" {
+		return ErrEmptyTitle
 	}
-	return true
+
+	if n.Content == "" {
+		return ErrEmptyContent
+	}
+
+	if n.UserID == "" {
+		return ErrEmptyUserID
+	}
+
+	return nil
 }
 
 func (n *Note) Archive() error {
