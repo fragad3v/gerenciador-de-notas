@@ -86,3 +86,21 @@ func (n Note) CreatedAt() time.Time {
 func (n Note) UpdatedAt() time.Time {
 	return n.updatedAt
 }
+
+func (n *Note) ChangeTitle(title string) error {
+	if title == "" {
+		return ErrEmptyTitle
+	}
+	n.updatedAt = time.Now()
+	n.title = title
+	return nil
+}
+
+func (n *Note) ChangeContent(content string) error {
+	if content == "" {
+		return ErrEmptyContent
+	}
+	n.updatedAt = time.Now()
+	n.content = content
+	return nil
+}
