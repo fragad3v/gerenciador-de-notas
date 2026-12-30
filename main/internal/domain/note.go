@@ -27,6 +27,10 @@ func (n Note) Validate() error { //Guard Clauses
 		return ErrEmptyUserID
 	}
 
+	if n.id == "" {
+		return ErrEmptyNoteID
+	}
+
 	return nil
 }
 
@@ -39,10 +43,11 @@ func (n *Note) Archive() error {
 	return nil
 }
 
-func NewNote(title, content, userID string) (*Note, error) {
+func NewNote(id, title, content, userID string) (*Note, error) {
 	now := time.Now()
 
 	note := &Note{
+		id:        id,
 		title:     title,
 		content:   content,
 		userID:    userID,
